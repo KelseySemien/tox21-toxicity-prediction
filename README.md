@@ -176,3 +176,15 @@ Implement learning rate scheduling (cosine annealing)
 Try other molecular representations (molecular graphs, SMILES)
 
 Use ensemble methods combining multiple models
+
+## Limitations
+
+What the code and results files in this repository do and do not support:
+
+- **One assay out of twelve.** All scripts keep only the first task column (`[:, 0]`). The models predict a single Tox21 assay, not "toxicity" in general.
+- **Accuracy is not comparable across the reported numbers.** The baseline's 96.68% / 97.06% is plain, unweighted accuracy. The tuning script's 0.7046 is *sample-weighted* accuracy on the validation set (`sample_weight=valid_w`). They measure different things and should not be read as "tuning made the model worse".
+- **No majority-class baseline.** Tox21 assays are heavily imbalanced, so high unweighted accuracy can come from predicting "non-toxic" almost always. No such baseline was run, so the 97% figure does not show the model learned much.
+- **The "optimized model" numbers are not backed by a results file.** The `~90%` accuracy, `~0.95` AUC and `~0.89` F1 in the table are approximate and are not stored anywhere in this repo. `optimized_model_results.png`, listed under Files, is not committed. Re-run `tox21_optimized_model.py` before relying on them.
+- **The tuning ranking is within noise.** The top configurations differ by about 0.0001 in mean validation accuracy, while the individual runs of the best configuration range from 0.688 to 0.733. The "best configuration" is not distinguishable from several others.
+- **Small search.** 32 configurations, one weighting option, selected on the validation set. Only the final model was checked on the test set.
+- **No comparison to published Tox21 results** or to simple baselines (e.g. a random forest on the same fingerprints).
